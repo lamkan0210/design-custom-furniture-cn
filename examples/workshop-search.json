@@ -4,9 +4,25 @@
     "furniture": "整面书柜",
     "techniques": ["斜屋顶书柜", "柜内收纳移动梯"],
     "delivery": "杭州复尺安装",
-    "must_have": ["私人单件", "接受客户图纸", "上门复尺", "安装"]
+    "requirements": [
+      {"id": "one_off", "label": "承接单件", "kind": "hard"},
+      {"id": "drawings", "label": "接受客户图纸", "kind": "hard"},
+      {"id": "delivery", "label": "杭州复尺安装覆盖", "kind": "hard"},
+      {"id": "sample", "label": "可提供木饰面样板", "kind": "preference"}
+    ]
   },
   "candidates": [
+    {
+      "name": "示例工坊 D（虚构）",
+      "conflicts": [],
+      "evidence": {"source_url": "https://example.invalid/d-case", "actual_fabricator": "样例字段；非真实查证", "completed_similar_work": true, "accepts_one_off": true, "accepts_customer_drawings": true, "delivery_coverage": true},
+      "requirement_evidence": {
+        "one_off": {"status": "met", "evidence": [{"source_url": "https://example.invalid/d-case", "source_title": "单件案例（虚构）", "observed_at": "2026-12-01", "level": "self_report"}]},
+        "drawings": {"status": "met", "evidence": [{"source_url": "https://example.invalid/d-terms", "source_title": "图纸协作说明（虚构）", "observed_at": "2026-12-01", "level": "self_report"}]},
+        "delivery": {"status": "met", "evidence": [{"source_url": "https://example.invalid/d-service", "source_title": "服务范围（虚构）", "observed_at": "2026-12-01", "level": "self_report"}]},
+        "sample": {"status": "unknown", "evidence": []}
+      }
+    },
     {
       "name": "示例工坊 A（虚构）",
       "conflicts": [],
@@ -17,6 +33,12 @@
         "accepts_one_off": true,
         "accepts_customer_drawings": true,
         "delivery_coverage": true
+      },
+      "requirement_evidence": {
+        "one_off": {"status": "met", "evidence": [{"source_url": "https://example.invalid/terms", "source_title": "服务说明（虚构）", "observed_at": "2026-12-01", "level": "self_report"}]},
+        "drawings": {"status": "met", "evidence": [{"source_url": "https://example.invalid/terms", "source_title": "服务说明（虚构）", "observed_at": "2026-12-01", "level": "self_report"}]},
+        "delivery": {"status": "unknown", "evidence": []},
+        "sample": {"status": "unknown", "evidence": []}
       }
     },
     {

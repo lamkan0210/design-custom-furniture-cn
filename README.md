@@ -91,4 +91,4 @@ python3 templates/agent-project/scripts/validate_project.py /path/to/new-agent
 python3 scripts/workshop_search.py examples/workshop-search.json --pretty
 ```
 
-示例候选均为虚构，工具只整理证据并生成检索词，不联网、不核验、不联系厂家。
+示例候选均为虚构，工具只整理证据并生成检索词，不联网、不核验、不联系厂家。输入契约见 `references/workshop-search-schema.md`；询价与报价归一化模板见 `references/workshop-inquiry-template.md`；项目全流程图及分步实施计划见 `docs/maker-search-roadmap.md`。

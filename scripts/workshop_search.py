@@ -9,10 +9,11 @@ import argparse
 import json
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "2.0"
 
 def _list(value: Any) -> list[str]:
     if value is None:
@@ -40,12 +41,79 @@ def make_queries(requirement: dict[str, Any]) -> list[dict[str, str]]:
     seen: set[str] = set()
     return [x for x in combos if not (x["query"] in seen or seen.add(x["query"]))]
 
+def _requirements(requirement: dict[str, Any]) -> list[dict[str, str]]:
+    """Normalize explicit requirement entries; legacy must_have stays descriptive only."""
+    items = requirement.get("requirements", [])
+    if not isinstance(items, list):
+        raise ValueError("requirement.requirements must be a list")
+    normalized = []
+    seen: set[str] = set()
+    for item in items:
+        if not isinstance(item, dict):
+            raise ValueError("each requirement must be an object")
+        rid, label = str(item.get("id", "")).strip(), str(item.get("label", "")).strip()
+        kind = str(item.get("kind", "hard")).strip()
+        if not rid or not label or kind not in {"hard", "preference"}:
+            raise ValueError("each requirement needs id, label, and kind=hard|preference")
+        if rid in seen:
+            raise ValueError(f"duplicate requirement id: {rid}")
+        seen.add(rid)
+        normalized.append({"id": rid, "label": label, "kind": kind})
+    return normalized
+
 def triage_candidate(candidate: dict[str, Any], requirement: dict[str, Any]) -> dict[str, Any]:
     name = str(candidate.get("name", "未命名候选")).strip() or "未命名候选"
     evidence = candidate.get("evidence", {})
     if not isinstance(evidence, dict):
         raise ValueError(f"candidate {name}: evidence must be an object")
-    hard = _list(requirement.get("must_have"))
+    reqs = _requirements(requirement)
+    req_evidence = candidate.get("requirement_evidence", {})
+    if not isinstance(req_evidence, dict):
+        raise ValueError(f"candidate {name}: requirement_evidence must be an object")
+    req_results = []
+    hard_conflicts: list[str] = []
+    preferences_met = 0
+    preference_count = 0
+    evidence_records = []
+    for req in reqs:
+        raw = req_evidence.get(req["id"], {})
+        if not isinstance(raw, dict):
+            raise ValueError(f"candidate {name}: evidence for {req['id']} must be an object")
+        result = str(raw.get("status", "unknown"))
+        if result not in {"met", "conflict", "unknown"}:
+            raise ValueError(f"candidate {name}: invalid status for {req['id']}")
+        records = raw.get("evidence", [])
+        if not isinstance(records, list) or not all(isinstance(x, dict) for x in records):
+            raise ValueError(f"candidate {name}: evidence records for {req['id']} must be objects")
+        valid_records = []
+        for record in records:
+            url = str(record.get("source_url", "")).strip()
+            title = str(record.get("source_title", "")).strip()
+            observed_at = str(record.get("observed_at", "")).strip()
+            level = str(record.get("level", "unverified")).strip()
+            if level not in {"self_report", "cross_checked", "directly_confirmed", "unverified"}:
+                raise ValueError(f"candidate {name}: invalid evidence level")
+            if observed_at and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", observed_at):
+                raise ValueError(f"candidate {name}: observed_at must be YYYY-MM-DD")
+            if observed_at:
+                try:
+                    parsed_date = date.fromisoformat(observed_at)
+                except ValueError as exc:
+                    raise ValueError(f"candidate {name}: observed_at must be a real calendar date") from exc
+                if parsed_date > date.today():
+                    raise ValueError(f"candidate {name}: observed_at cannot be in the future")
+            valid_records.append({"source_url": url, "source_title": title,
+                                  "observed_at": observed_at, "level": level,
+                                  "note": str(record.get("note", "")).strip()})
+        if result in {"met", "conflict"} and not any(x["source_url"] for x in valid_records):
+            result = "unknown"  # Neither satisfaction nor conflict is accepted without a source.
+        if result == "conflict" and req["kind"] == "hard":
+            hard_conflicts.append(req["label"])
+        if req["kind"] == "preference":
+            preference_count += 1
+            preferences_met += result == "met"
+        req_results.append({**req, "status": result, "evidence": valid_records})
+        evidence_records.extend(valid_records)
     checks = {
         "completed_similar_work": bool(evidence.get("completed_similar_work")),
         "accepts_one_off": bool(evidence.get("accepts_one_off")),
@@ -65,12 +133,25 @@ def triage_candidate(candidate: dict[str, Any], requirement: dict[str, Any]) -> 
         ("accepts_customer_drawings", "是否接受客户图纸"),
         ("delivery_coverage", "目标城市配送/复尺/安装覆盖范围"),
     ] if not checks[key])
-    if conflicts:
+    explicit_requirements = bool(reqs)
+    missing.extend(f"硬要求：{r['label']}（{r['status']}）" for r in req_results
+                   if r["kind"] == "hard" and r["status"] != "met")
+    missing.extend(f"偏好待核：{r['label']}" for r in req_results
+                   if r["kind"] == "preference" and r["status"] == "unknown")
+    today = date.today()
+    for record in evidence_records:
+        observed = record.get("observed_at", "")
+        if observed and date.fromisoformat(observed) < today - timedelta(days=180):
+            missing.append(f"证据可能过期（超过180天）：{record.get('source_title') or record.get('source_url')}")
+    if conflicts or hard_conflicts:
         status = "排除"
         reason = "与明确硬要求冲突"
-    elif all(checks.values()) and evidence.get("source_url") and evidence.get("actual_fabricator"):
+    elif explicit_requirements and any(r["kind"] == "hard" for r in req_results) and all(r["status"] == "met" for r in req_results if r["kind"] == "hard"):
         status = "优先核验"
-        reason = "基本能力证据齐备；仍须针对本单书面确认"
+        reason = "所有结构化硬要求均有出处；仍须针对本单复核"
+    elif not explicit_requirements:
+        status = "待补证"
+        reason = "旧版字段未映射到逐项硬要求；请补充结构化 requirement_evidence"
     else:
         status = "待补证"
         reason = "关键证据缺失；不能将未知视为满足"
@@ -79,9 +160,15 @@ def triage_candidate(candidate: dict[str, Any], requirement: dict[str, Any]) -> 
         "status": status,
         "reason": reason,
         "checks": checks,
+        "requirement_results": req_results,
+        "preference_score": {"met": preferences_met, "total": preference_count},
         "conflicts": conflicts,
         "missing_evidence": list(dict.fromkeys(missing)),
         "source_url": str(evidence.get("source_url", "")),
+        "evidence_records": evidence_records,
+        "evidence_freshness": "有超过180天的证据；需重新核实" if any(
+            x.get("observed_at") and date.fromisoformat(x["observed_at"]) < today - timedelta(days=180)
+            for x in evidence_records) else "未发现超过180天记录（仍未独立核验）",
         "maker_contacted": False,
         "note": "该结果只反映输入材料；未进行联网核验或联系供应商。",
     }
@@ -107,6 +194,7 @@ def build_report(data: dict[str, Any]) -> dict[str, Any]:
             "furniture": str(requirement.get("furniture", "定制家具")).strip(),
             "delivery": str(requirement.get("delivery", "本地复尺安装")).strip(),
             "must_have": _list(requirement.get("must_have")),
+            "requirements": _requirements(requirement),
         },
         "search_queries": queries,
         "candidates": triaged,

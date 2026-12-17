@@ -9,7 +9,11 @@
     "furniture": "整面书柜",
     "techniques": ["斜屋顶书柜", "柜内收纳移动梯"],
     "delivery": "杭州复尺安装",
-    "must_have": ["私人单件", "接受客户图纸", "上门复尺", "安装"]
+    "requirements": [
+      {"id": "one_off", "label": "承接单件", "kind": "hard"},
+      {"id": "drawings", "label": "接受客户图纸", "kind": "hard"},
+      {"id": "sample", "label": "可提供木饰面样板", "kind": "preference"}
+    ]
   },
   "candidates": [
     {
@@ -22,22 +26,27 @@
         "accepts_one_off": true,
         "accepts_customer_drawings": true,
         "delivery_coverage": true
+      },
+      "requirement_evidence": {
+        "one_off": {"status": "met", "evidence": [{"source_url": "https://example.invalid/terms", "source_title": "服务说明（示例）", "observed_at": "2026-12-01", "level": "self_report"}]},
+        "drawings": {"status": "unknown", "evidence": []},
+        "sample": {"status": "met", "evidence": [{"source_url": "https://example.invalid/materials", "source_title": "材料样板（示例）", "observed_at": "2026-12-01", "level": "self_report"}]}
       }
     }
   ]
 }
 ```
 
-字段约束：`requirement.city` 必填且只到城市级；`furniture` 是品类/对象；`techniques` 是工艺或难点词列表；`delivery` 为服务范围；`must_have` 是可读硬要求记录。`candidates` 可省略。候选 `evidence` 只接受调用者查得的信息，未核实的布尔项填 false 或省略；只有明确冲突才填写 `conflicts`。
+字段约束：`requirement.city` 必填且只到城市级；`furniture` 是品类/对象；`techniques` 是工艺或难点词列表；`delivery` 为服务范围。推荐使用 `requirements` 逐条声明唯一 `id`、`label` 和 `kind`（`hard` 或 `preference`）；候选以 `requirement_evidence[id]` 标注 `met`/`conflict`/`unknown`。满足/冲突须附至少一条来源 URL 证据，否则降为未知。证据可记录 `source_title`、ISO 日期 `observed_at`、`level`（`self_report`/`cross_checked`/`directly_confirmed`/`unverified`）和备注。180 天前证据会提示复核，不自动删除或证明失效。旧 `must_have` 文本仍回显但不参与判断；旧版本基础布尔字段兼容使用并标注非逐项核验。`candidates` 可省略。
 
 ## 输出解释
 
 - `search_queries`: 可人工复制到搜索引擎/平台的中文检索语句，带用途说明。
-- `candidates[].status`: `优先核验` 表示所需核心证据字段齐备；`待补证` 表示证据缺口；`排除` 只在输入显式给出硬冲突时出现。
-- `missing_evidence`: 逐项列出必须补齐的证据。`must_have` 目前用于报告，不会自动映射成任何通过项，避免模糊文本被误当证据。
+- `candidates[].status`: `优先核验` 表示结构化硬要求有带出处的满足证据（不代表独立核验或质量推荐）；`待补证` 表示硬要求证据缺口；`排除` 只在显式硬冲突时出现。
+- `requirement_results`: 逐项回报要求类型、状态及证据卡；`preference_score` 只汇总偏好满足数，不会改变硬门槛。`missing_evidence` 列出缺项、未知及陈旧证据提示。
 - `maker_contacted` 固定 false；脚本不会发消息或访问外部系统。
 - `source_url` 是调用者提供的出处字符串，不代表脚本已打开或验证它。
 
 ## 安全与边界
 
-脚本仅使用 Python 标准库，确定性处理 JSON；不做联网搜索、身份验证、商业尽调、质量认证或法律结论。源页面日期、主体关系、材料报告和本单报价需要人工/权威渠道核验。不要传入家庭门牌、预算上限、门禁、身份证件、私人照片或不必要联系方式。外部搜索和联系由调用者遵守平台规则并取得必要授权。
+脚本仅使用 Python 标准库，确定性处理 JSON；不做联网搜索、身份验证、商业尽调、质量认证或法律结论。证据等级由录入者声明，并非脚本核验。源页面、主体关系、材料报告和本单报价需要人工/权威渠道复核。不要传入家庭门牌、预算上限、门禁、身份证件、私人照片或不必要联系方式。外部搜索和联系由调用者遵守平台规则并取得必要授权。

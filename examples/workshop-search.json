@@ -1,0 +1,39 @@
+{
+  "requirement": {
+    "city": "杭州",
+    "furniture": "整面书柜",
+    "techniques": ["斜屋顶书柜", "柜内收纳移动梯"],
+    "delivery": "杭州复尺安装",
+    "must_have": ["私人单件", "接受客户图纸", "上门复尺", "安装"]
+  },
+  "candidates": [
+    {
+      "name": "示例工坊 A（虚构）",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "https://example.invalid/a-case",
+        "actual_fabricator": "样例字段；非真实查证",
+        "completed_similar_work": true,
+        "accepts_one_off": true,
+        "accepts_customer_drawings": true,
+        "delivery_coverage": true
+      }
+    },
+    {
+      "name": "示例展厅 B（虚构）",
+      "conflicts": ["仅零售展厅，不是实际制作方"],
+      "evidence": {
+        "source_url": "https://example.invalid/b-showroom",
+        "completed_similar_work": false
+      }
+    },
+    {
+      "name": "示例工坊 C（虚构）",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "https://example.invalid/c-case",
+        "completed_similar_work": true
+      }
+    }
+  ]
+}

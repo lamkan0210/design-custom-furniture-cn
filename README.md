@@ -84,3 +84,11 @@ python3 templates/agent-project/scripts/validate_project.py /path/to/new-agent
 ```
 
 这套模板不授予任何外部系统操作权限。新项目需自行定义目标、授权边界、领域参考、人工门禁和验收证据。
+
+### 厂家搜索模块试跑
+
+```sh
+python3 scripts/workshop_search.py examples/workshop-search.json --pretty
+```
+
+示例候选均为虚构，工具只整理证据并生成检索词，不联网、不核验、不联系厂家。

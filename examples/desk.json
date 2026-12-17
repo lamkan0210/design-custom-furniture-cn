@@ -1,0 +1,15 @@
+{
+  "units": "mm",
+  "boxes": {
+    "parked_lid": [90, 60, 750, 490, 260, 766],
+    "pad": [505, 40, 750, 1195, 410, 753],
+    "arm_sweep": [555, -330, 565, 1145, 240, 675],
+    "clear_bay": [510, -400, 0, 1190, 510, 690],
+    "drawer_sweep": [70, -320, 590, 510, 380, 725]
+  },
+  "checks": [
+    ["gap", "parked_lid", "pad", "x", 10],
+    ["inside", "arm_sweep", "clear_bay", 10],
+    ["apart", "drawer_sweep", "arm_sweep", 10]
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "name": "Rail under a fixture",
+      "basis": "Generic comparison. Ideal bearing at both ends. Added load only, self-weight excluded.",
+      "model": "simple",
+      "span_mm": 1200,
+      "section": {
+        "shape": "rhs",
+        "width_mm": 20,
+        "depth_mm": 30,
+        "wall_mm": 2
+      },
+      "E_MPa": 210000,
+      "density_kg_m3": null,
+      "uniform_total_N": 0,
+      "points_N_mm": [
+        [
+          100,
+          600
+        ]
+      ]
+    },
+    {
+      "name": "Open drawer at front edge",
+      "basis": "Example only. Cabinet and loaded drawer, outward force at top.",
+      "model": "edge",
+      "vertical_N_mm": [
+        [
+          400,
+          200
+        ],
+        [
+          90,
+          -250
+        ]
+      ],
+      "outward_N_mm": [
+        [
+          40,
+          700
+        ]
+      ]
+    },
+    {
+      "name": "End joint play",
+      "basis": "Prescribed angle, no relation to a specified force",
+      "model": "rotation",
+      "height_mm": 700,
+      "angle_deg": 0.1
+    }
+  ]
+}

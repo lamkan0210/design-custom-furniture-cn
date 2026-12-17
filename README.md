@@ -63,3 +63,24 @@ python3 -m unittest discover -s tests
 ## 上游与许可
 
 核心工作流、几何检查器和结构计算器源自 Ryan Sarver 的 [design-custom-furniture](https://github.com/rsarver/design-custom-furniture)，本项目按原仓库 MIT License 许可分发并保留版权声明。中国本地化文档由本项目维护。计算器的接口与算例保持上游兼容；请参阅 `LICENSE`。
+
+## OpenClaw Agent 开发模板
+
+本项目同时提供一套可复制的企业级 Agent 项目骨架：
+
+- `AGENTS.md`：项目治理、执行闭环、安全与验证约束
+- `skills/`：领域技能；当前 `custom-furniture-cn/` 是完整领域示例
+- `references/`：按需加载的专业规则和资料
+- `scripts/`：确定性 Python 检查器
+- `project-memory/`、`PHASES.md`、`deliverables/`：项目记忆、分阶段门禁和验收记录
+- `templates/agent-project/`：用于新 Agent 项目的可复制模板
+- `docs/agent-architecture.md`：原项目到通用架构的拆解映射
+
+初始化一个新 Agent 项目：
+
+```sh
+python3 templates/agent-project/scripts/init_project.py /path/to/new-agent
+python3 templates/agent-project/scripts/validate_project.py /path/to/new-agent
+```
+
+这套模板不授予任何外部系统操作权限。新项目需自行定义目标、授权边界、领域参考、人工门禁和验收证据。

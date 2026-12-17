@@ -1,0 +1,509 @@
+{
+  "schema_version": "2.0",
+  "requirement": {
+    "city": "佛山顺德",
+    "furniture": "整墙书柜",
+    "techniques": [
+      "斜顶异形书柜",
+      "移动书梯/滑轨梯",
+      "整墙书柜"
+    ],
+    "delivery": "顺德工厂，需确认杭州测量安装或异地交付",
+    "requirements": [
+      {
+        "id": "bookcase",
+        "label": "有书柜/整墙书柜制作案例",
+        "kind": "hard"
+      },
+      {
+        "id": "ladder",
+        "label": "有移动书梯/滑轨梯经验",
+        "kind": "hard"
+      },
+      {
+        "id": "one_off",
+        "label": "承接单件或小批量",
+        "kind": "hard"
+      },
+      {
+        "id": "drawings",
+        "label": "接受客户图纸并深化",
+        "kind": "hard"
+      },
+      {
+        "id": "hangzhou_delivery",
+        "label": "可覆盖杭州交付、测量与安装",
+        "kind": "hard"
+      },
+      {
+        "id": "solid_wood",
+        "label": "优先实木/木作工艺",
+        "kind": "preference"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "name": "佤宸柚木定制 · 榫卯全屋高定",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "https://wachenyumu.com/"
+      },
+      "requirement_evidence": {
+        "bookcase": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "ladder": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "one_off": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "drawings": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "hangzhou_delivery": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "solid_wood": {
+          "status": "unknown",
+          "evidence": []
+        }
+      },
+      "discovery_evidence": [
+        {
+          "source_url": "https://wachenyumu.com/",
+          "source_title": "佤宸柚木定制 · 榫卯全屋高定",
+          "observed_at": "2026-12-17",
+          "level": "unverified",
+          "source_type": "web_search_result",
+          "search_query": "佛山 顺德 定制家具 实木书柜 木作工厂 单件定制 书梯",
+          "snippet": "",
+          "analyst_note": "搜索结果摘要显示顺德容桂、产品含书柜、榫卯作坊；需要在原页面核查书梯案例。",
+          "snippet_provenance": "analyst_curated_not_verbatim",
+          "published": "",
+          "site_name": "wachenyumu.com",
+          "note": "搜索线索；摘要和发布日期均未独立核验，不能据此判定任何要求满足或冲突。"
+        }
+      ]
+    },
+    {
+      "name": "佛山市驰森家具有限公司",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "http://www.fscsjj.cn/about.html"
+      },
+      "requirement_evidence": {
+        "bookcase": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "ladder": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "one_off": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "drawings": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "hangzhou_delivery": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "solid_wood": {
+          "status": "unknown",
+          "evidence": []
+        }
+      },
+      "discovery_evidence": [
+        {
+          "source_url": "http://www.fscsjj.cn/about.html",
+          "source_title": "佛山市驰森家具有限公司",
+          "observed_at": "2026-12-17",
+          "level": "unverified",
+          "source_type": "web_search_result",
+          "search_query": "佛山 顺德 定制家具 实木书柜 木作工厂 单件定制 书梯",
+          "snippet": "",
+          "analyst_note": "搜索结果出现顺德乐从、书柜、可改款等描述；移动书梯项目经验未见。需回原页面核对。",
+          "snippet_provenance": "analyst_curated_not_verbatim",
+          "published": "",
+          "site_name": "www.fscsjj.cn",
+          "note": "搜索线索；摘要和发布日期均未独立核验，不能据此判定任何要求满足或冲突。"
+        }
+      ]
+    },
+    {
+      "name": "惠图木业工艺厂（顺德勒流）",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "http://leliu-19p9w-1lcrxy.mf1288.com/"
+      },
+      "requirement_evidence": {
+        "bookcase": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "ladder": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "one_off": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "drawings": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "hangzhou_delivery": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "solid_wood": {
+          "status": "unknown",
+          "evidence": []
+        }
+      },
+      "discovery_evidence": [
+        {
+          "source_url": "http://leliu-19p9w-1lcrxy.mf1288.com/",
+          "source_title": "惠图木业工艺厂（顺德勒流）",
+          "observed_at": "2026-12-17",
+          "level": "unverified",
+          "source_type": "web_search_result",
+          "search_query": "佛山 顺德 定制家具 实木书柜 木作工厂 单件定制 书梯",
+          "snippet": "",
+          "analyst_note": "商业平台搜索结果出现柚木整木、来图定制和珠三角量尺描述；书柜/书梯经验未见，来源需核。",
+          "snippet_provenance": "analyst_curated_not_verbatim",
+          "published": "",
+          "site_name": "mf1288.com",
+          "note": "搜索线索；摘要和发布日期均未独立核验，不能据此判定任何要求满足或冲突。"
+        }
+      ]
+    },
+    {
+      "name": "杭州工作室 - 良禽佳木官网（杭州案例页）",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "https://www.liangqinjiamu.com/the-bookcase-is-only-about-average-height-4-25-meters/"
+      },
+      "requirement_evidence": {
+        "bookcase": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "ladder": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "one_off": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "drawings": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "hangzhou_delivery": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "solid_wood": {
+          "status": "unknown",
+          "evidence": []
+        }
+      },
+      "discovery_evidence": [
+        {
+          "source_url": "https://www.liangqinjiamu.com/the-bookcase-is-only-about-average-height-4-25-meters/",
+          "source_title": "杭州工作室 - 良禽佳木官网（杭州案例页）",
+          "observed_at": "2026-12-17",
+          "level": "unverified",
+          "source_type": "web_search_result",
+          "search_query": "佛山 顺德 定制家具 实木书柜 木作工厂 单件定制 书梯",
+          "snippet": "",
+          "analyst_note": "搜索结果提及杭州4.25米书柜和书梯案例；可作为技术案例线索，但不是顺德厂家候选。",
+          "snippet_provenance": "analyst_curated_not_verbatim",
+          "published": "",
+          "site_name": "liangqinjiamu.com",
+          "note": "搜索线索；摘要和发布日期均未独立核验，不能据此判定任何要求满足或冲突。"
+        },
+        {
+          "source_url": "https://www.liangqinjiamu.com/the-bookcase-is-only-about-average-height-4-25-meters/",
+          "source_title": "书柜也就一般高，4.25米，等时间慢慢填满 - 良禽佳木官网",
+          "observed_at": "2026-12-17",
+          "level": "unverified",
+          "source_type": "web_search_result",
+          "search_query": "佛山 顺德 定制家具 实木书柜 木作工厂 单件定制 书梯",
+          "snippet": "",
+          "analyst_note": "搜索结果提及杭州4.25米书柜和书梯案例；可作为技术案例线索，但不是顺德厂家候选。",
+          "snippet_provenance": "analyst_curated_not_verbatim",
+          "published": "",
+          "site_name": "liangqinjiamu.com",
+          "note": "搜索线索；摘要和发布日期均未独立核验，不能据此判定任何要求满足或冲突。"
+        }
+      ]
+    },
+    {
+      "name": "顺德全屋定制工厂 - 六好家居",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "https://www.liuhaojiaju.com/"
+      },
+      "requirement_evidence": {
+        "bookcase": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "ladder": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "one_off": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "drawings": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "hangzhou_delivery": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "solid_wood": {
+          "status": "unknown",
+          "evidence": []
+        }
+      },
+      "discovery_evidence": [
+        {
+          "source_url": "https://www.liuhaojiaju.com/",
+          "source_title": "顺德全屋定制工厂 - 六好家居",
+          "observed_at": "2026-12-17",
+          "level": "unverified",
+          "source_type": "web_search_result",
+          "search_query": "佛山 顺德 定制家具 实木书柜 木作工厂 单件定制 书梯",
+          "snippet": "",
+          "analyst_note": "搜索结果显示顺德杏坛全屋定制、产品含书柜；未见移动梯案例。",
+          "snippet_provenance": "analyst_curated_not_verbatim",
+          "published": "",
+          "site_name": "liuhaojiaju.com",
+          "note": "搜索线索；摘要和发布日期均未独立核验，不能据此判定任何要求满足或冲突。"
+        }
+      ]
+    },
+    {
+      "name": "佛山市栩之汇家居用品有限公司（栩之汇集团）",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "https://xzhgroup.com/zh"
+      },
+      "requirement_evidence": {
+        "bookcase": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "ladder": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "one_off": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "drawings": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "hangzhou_delivery": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "solid_wood": {
+          "status": "unknown",
+          "evidence": []
+        }
+      },
+      "discovery_evidence": [
+        {
+          "source_url": "https://xzhgroup.com/zh",
+          "source_title": "佛山市栩之汇家居用品有限公司（栩之汇集团）",
+          "observed_at": "2026-12-17",
+          "level": "unverified",
+          "source_type": "web_search_result",
+          "search_query": "佛山 顺德 定制家具 实木书柜 木作工厂 单件定制 书梯",
+          "snippet": "",
+          "analyst_note": "搜索结果显示其业务涉及书柜、OEM/ODM；集团说明各主体独立，需核实际签约/生产/交付方。",
+          "snippet_provenance": "analyst_curated_not_verbatim",
+          "published": "",
+          "site_name": "xzhgroup.com",
+          "note": "搜索线索；摘要和发布日期均未独立核验，不能据此判定任何要求满足或冲突。"
+        }
+      ]
+    },
+    {
+      "name": "全屋固装柜与木作护墙 - Craftora",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "https://craftorafurniture.com/zh/collections/custom-millwork-cabinetry"
+      },
+      "requirement_evidence": {
+        "bookcase": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "ladder": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "one_off": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "drawings": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "hangzhou_delivery": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "solid_wood": {
+          "status": "unknown",
+          "evidence": []
+        }
+      },
+      "discovery_evidence": [
+        {
+          "source_url": "https://craftorafurniture.com/zh/collections/custom-millwork-cabinetry",
+          "source_title": "全屋固装柜与木作护墙 - Craftora",
+          "observed_at": "2026-12-17",
+          "level": "unverified",
+          "source_type": "web_search_result",
+          "search_query": "佛山 顺德 定制家具 实木书柜 木作工厂 单件定制 书梯",
+          "snippet": "",
+          "analyst_note": "搜索结果出现龙江工厂、CAD定制和通顶书墙描述；出口/工程导向，小单及杭州安装待核。",
+          "snippet_provenance": "analyst_curated_not_verbatim",
+          "published": "",
+          "site_name": "craftorafurniture.com",
+          "note": "搜索线索；摘要和发布日期均未独立核验，不能据此判定任何要求满足或冲突。"
+        }
+      ]
+    },
+    {
+      "name": "顺德家具工厂线索 - 1688如诗雅居",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "https://www.1688.com/factory/b2b-221448427704260f7c.html"
+      },
+      "requirement_evidence": {
+        "bookcase": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "ladder": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "one_off": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "drawings": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "hangzhou_delivery": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "solid_wood": {
+          "status": "unknown",
+          "evidence": []
+        }
+      },
+      "discovery_evidence": [
+        {
+          "source_url": "https://www.1688.com/factory/b2b-221448427704260f7c.html",
+          "source_title": "顺德家具工厂线索 - 1688如诗雅居",
+          "observed_at": "2026-12-17",
+          "level": "unverified",
+          "source_type": "web_search_result",
+          "search_query": "佛山 顺德 定制家具 实木书柜 木作工厂 单件定制 书梯",
+          "snippet": "",
+          "analyst_note": "B2B平台搜索结果出现乐从、来图加工及起订量信息；需查平台档案和实际产线，书梯经验未见。",
+          "snippet_provenance": "analyst_curated_not_verbatim",
+          "published": "",
+          "site_name": "1688.com",
+          "note": "搜索线索；摘要和发布日期均未独立核验，不能据此判定任何要求满足或冲突。"
+        }
+      ]
+    },
+    {
+      "name": "佛山顺德书柜定做厂家 - 新格米儿",
+      "conflicts": [],
+      "evidence": {
+        "source_url": "https://shunde-19dji-qqpef.pinpai.okmart.com/"
+      },
+      "requirement_evidence": {
+        "bookcase": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "ladder": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "one_off": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "drawings": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "hangzhou_delivery": {
+          "status": "unknown",
+          "evidence": []
+        },
+        "solid_wood": {
+          "status": "unknown",
+          "evidence": []
+        }
+      },
+      "discovery_evidence": [
+        {
+          "source_url": "https://shunde-19dji-qqpef.pinpai.okmart.com/",
+          "source_title": "佛山顺德书柜定做厂家 - 新格米儿",
+          "observed_at": "2026-12-17",
+          "level": "unverified",
+          "source_type": "web_search_result",
+          "search_query": "佛山 顺德 定制家具 实木书柜 木作工厂 单件定制 书梯",
+          "snippet": "",
+          "analyst_note": "第三方站点搜索结果宣传顺德书柜定制与量尺安装；主体和能力需独立核实。",
+          "snippet_provenance": "analyst_curated_not_verbatim",
+          "published": "",
+          "site_name": "pinpai.okmart.com",
+          "note": "搜索线索；摘要和发布日期均未独立核验，不能据此判定任何要求满足或冲突。"
+        }
+      ]
+    }
+  ],
+  "import_summary": {
+    "result_sets": 1,
+    "unique_urls": 9,
+    "all_requirement_statuses": "unknown",
+    "external_contacted": false,
+    "urls_fetched": false
+  }
+}

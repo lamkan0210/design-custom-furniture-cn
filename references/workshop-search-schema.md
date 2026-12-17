@@ -47,6 +47,10 @@
 - `maker_contacted` 固定 false；脚本不会发消息或访问外部系统。
 - `source_url` 是调用者提供的出处字符串，不代表脚本已打开或验证它。
 
+## 搜索结果线索导入
+
+`python3 scripts/import_search_results.py examples/shunde-search-capture.json --observed-at YYYY-MM-DD --pretty` 可将运行时 Web Search 结果转换为候选发现记录。导入器按 URL 去重，但保留每次查询的来源记录；只产生 `unverified` 线索，所有 requirement status 固定为 `unknown`，绝不从标题、摘要或人工注记推出满足/冲突。生成文件可交由 `workshop_search.py` 做待核分诊。回原页面阅读并取得可追溯证据后，才可由人逐项录入 requirement_evidence。
+
 ## 安全与边界
 
 脚本仅使用 Python 标准库，确定性处理 JSON；不做联网搜索、身份验证、商业尽调、质量认证或法律结论。证据等级由录入者声明，并非脚本核验。源页面、主体关系、材料报告和本单报价需要人工/权威渠道复核。不要传入家庭门牌、预算上限、门禁、身份证件、私人照片或不必要联系方式。外部搜索和联系由调用者遵守平台规则并取得必要授权。

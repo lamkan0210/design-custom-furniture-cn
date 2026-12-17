@@ -166,6 +166,7 @@ def triage_candidate(candidate: dict[str, Any], requirement: dict[str, Any]) -> 
         "missing_evidence": list(dict.fromkeys(missing)),
         "source_url": str(evidence.get("source_url", "")),
         "evidence_records": evidence_records,
+        "discovery_evidence": candidate.get("discovery_evidence", []),
         "evidence_freshness": "有超过180天的证据；需重新核实" if any(
             x.get("observed_at") and date.fromisoformat(x["observed_at"]) < today - timedelta(days=180)
             for x in evidence_records) else "未发现超过180天记录（仍未独立核验）",

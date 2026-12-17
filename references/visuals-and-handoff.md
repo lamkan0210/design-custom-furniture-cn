@@ -1,21 +1,21 @@
-# Visual direction and drawing checks
+# 视觉方向与图纸交付检查
 
-## Translate a room into a piece
+## 从空间线索转译家具
 
-Inspect wide views, the reverse view from the room and close-ups under different light. Identify three visible cues that actually drive the design. Tie each to an action. A repeated radius can guide an end profile, a dark shadow line can become a recessed handle and a small metal detail can establish the finish for an entire base. Treat color, material and sheen from photos as hypotheses. Request a real sample when matching matters.
+查看房间全景、反向视角、不同光线下的近景。挑出确实影响设计的三个视觉线索，并逐一说明怎么转译：重复圆角可影响侧板轮廓，暗色阴影线可转成内凹拉手，小面积金属色可用于整套底座。照片里的颜色、材质、光泽仅是推测；需要精确匹配时索取实物样板。
 
-Compare two or three distinct silhouettes or construction approaches from one camera, at a constant scale and light. Show at least one quiet approach. Discuss how each reads across the room, feels in use, ages and affects fabrication. When using reference furniture, name the specific principle borrowed. Keep the resulting design original. Recommend a direction and identify the one decision that matters next.
+从同一机位、同一比例和光线比较两到三种明显不同的轮廓或构造，至少有一种克制方案。讨论远观效果、使用触感、耐久和制作影响。引用参考家具时说明借用的具体原理，保持方案原创。给出推荐并指出下一项最重要决策。
 
-## Separate physical evidence from appearance
+## 区分物理证据与外观
 
-- Keep one revision of the model, with units, origin, part IDs, surface materials, equipment envelopes, chosen camera and moving states. Save customer projects separately from this skill. Generate drawings and dimension annotations from the same geometry. For an illustration without a model, label assumptions and never imply CAD or fabrication accuracy.
-- Use image generation or editing for mood, material studies and in-room concepts, preserving the user's architecture, lighting, viewpoint and scale cues. Use measured vector graphics or CAD for plans, cutaways, cable routes, part relationships and dimensions. Prefer model-based renders where perspective, mechanisms or repeatable features matter. Verify a requested real device against reference imagery and actual model dimensions.
-- For the maker, prioritize a dimensioned plan and principal elevations, sections through the busiest areas, open/closed overlays, mount and release details, and an exploded view only if it resolves assembly questions. Include grain, surface and edge specifications, handle access, damping, fasteners, adjustments, maintenance, disassembly and finish samples as relevant. Mark illustrative hidden internals. Make dimension strings readable without scaling the print. Use a legend for hidden lines, IDs and units.
-- Check every view for upright verticals, consistent vanishing directions, straight coplanar edges, matching radii, leg positions and contact shadows. Compare which side carries each feature from front and rear. Count appliances, openings, legs, drawer seams, connections and panels. Reject vanishing parts, unsupported floating lids, impossible clearances, false grain transitions and left/right flips. Resolve discrepancies in the model first.
-- Tag every issue for its use, such as concept, reference for quotation, maker shop drawing for review, or presentation. Only claim tests actually performed. A maker or qualified professional must confirm construction, loads, stability, tolerances and installed systems.
+- 模型保持单一版本，记录单位、原点、构件编号、表面材料、设备包络、机位和活动状态。客户项目与技能源码分开保存。图纸和标注从同一几何版本生成；没有模型的插画要标注假设，不能暗示为 CAD 或加工精度图。
+- 图像生成/编辑适合气氛、材质研究和空间概念，应保留用户建筑、光线、视角与比例线索。平面、剖切、线缆路线、构件关系和尺寸应由实测矢量图或 CAD 表达。透视、机构和重复特征重要时用模型渲染；真实设备按型号参考图与尺寸核验。
+- 工坊资料优先包括带尺寸平面和主要立面、关键剖面、开合状态叠图、安装/拆卸细节；爆炸图只在能解释装配时添加。按需标注木纹方向、饰面、封边、拉手操作空间、缓冲、紧固件、调节、维护、拆装和样板。隐藏结构须标明示意。打印缩放后尺寸仍应可读，并有隐藏线、编号和单位图例。
+- 检查所有视图的竖线、透视方向、共面边、圆角、桌腿位置和接地阴影；核对正反面特征位置，数清设备、开口、桌腿、抽缝、连接和板件。剔除凭空消失的构件、无支撑悬空盖板、不可能的净空、木纹错误过渡和左右翻转。先修模型，再更新各视图。
+- 标明用途：概念、询价参考、待复核的工坊深化图或公开展示。只声明真正做过的检查。结构、荷载、稳定性、公差和现场系统由工坊或具备相应能力的专业人员确认。
 
-## Optional public series
+## 可选公开作品集
 
-Build a separate presentation when requested. Follow the user's format and image count. One possible ten-image sequence is room view, working side, reverse angle, dimensioned plan, exploded construction, open storage, section through a mechanism, utility routes, material close-up and final hero. Replace irrelevant pages. Use short descriptive headings such as “Charging well” or “Drawer clearance”. Use a restrained layout with one focus per frame. Keep the same geometry and verify lettering at phone size.
+只有用户要求时制作独立展示材料。按要求控制格式和张数。可参考十页顺序：空间全景、主要使用面、反向视角、尺寸平面、装配示意、打开后的收纳、机构剖面、线路路线、材料细节、完成效果；无关页面替换掉。标题短而具体，例如“充电槽”“抽屉净空”；每页聚焦一点。保持同一几何版本，并检查手机尺寸下文字可读性。
 
-Identify aspirational finishes and unbuilt visualizations. Keep promotional extras out of maker scope. Strip private storage details, contact data, residential identifiers, prices and metadata unless the user specifically wants them disclosed. Recheck captions against confirmed production status and dates. For handoff, render each page, inspect details and thumbnails, reopen exports and verify links. Deliver a convenient preview plus the requested individual images, technical files or combined PDF. Provide revision and unresolved checks once, in plain language.
+区分意向饰面与未制作效果图；促销用配置不得混入工坊制作范围。除非用户明确同意公开，去掉私密收纳信息、联系方式、住址标识、价格与文件元数据。文案需匹配确认的制作状态和日期。交付前渲染每页、检查细节和缩略图、重新打开导出文件并验证链接。按需提供预览、单页图片、技术文件或合并 PDF，并简洁列出版本和未解决项。

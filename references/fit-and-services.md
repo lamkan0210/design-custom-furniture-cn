@@ -1,6 +1,6 @@
 # 尺寸适配、运动范围与机电服务
 
-## Work from one set of dimensions
+## 统一尺寸基准
 
 1. Set a datum and annotate it on every plan. A useful convention is the front left corner projected onto the floor, from the primary user's position. X runs right, Y away, Z up. Label each view by the person or room facing it. Mirror geometry for reverse elevations, retaining physical part IDs. Mark floor connections provisional until measured.
 2. Keep a dimension table with ID, value or range, unit, source, confidence and dependent parts. Distinguish the outside size, usable opening and installed component envelope. Subtract skins, supports, runners, clips, seams, plugs and travel. Close dimension chains in each axis. Report residual space and the narrowest clearance with numbers.
@@ -8,7 +8,7 @@
 4. For seating, measure working surface, underside at actual obstructions, thighs and armrests at the preferred position, chair width and tuck distance. Preserve comfortable posture. Show what a height change costs in clearance. Treat adjustability as a variable. For cabinetry, check hinges, skirting, walls out of square, scribing, access to sockets and adjacent doors. For a table include end seats, knees at corners, leg setback, chair pullback and traffic behind them. Use the structural review in the main workflow to check deflection, joints, floor support, stability and anchoring. Recheck remaining clearances after movement.
 5. Check the route into the room against packed modules, doorway turns, lift and stairs. Identify removable parts, allowable tools and responsibility for assembly.
 
-## Run repeatable size checks
+## 运行可重复的尺寸检查
 
 Use the bundled Python script for known rectangular envelopes. Run `python3 scripts/check_fit.py project.json` relative to the skill directory or pass JSON on standard input. Store the project's working input with its own technical work. Model the entire clear opening or moving envelope, including hardware. Check only pairs that must interact. Distinct states and intentional contact need separate treatment.
 
@@ -36,7 +36,7 @@ Each box is [xmin, ymin, zmin, xmax, ymax, zmax] in mm. In this illustrative exa
 - Read clearance as the available distance and margin as the surplus over the target. Negative margins need review. The example yields 15, 15 and 45 mm clearance. Exit status 0 means the listed checks pass, 1 means review, 2 means invalid input. Rerun after edits.
 - Draw or simulate curved paths and angled parts in section or CAD. A rectangular sweep can overstate collisions. A pairwise pass says nothing about untested parts, comfort, manufacturing tolerances, strength or electrical suitability. State what was checked, by what method and what the maker must confirm.
 
-## Trace utilities only where relevant
+## 按需梳理电源与数据
 
 - Make a device inventory. Record model and source, task, actual size with connectors, open/closed use, power source, port direction, video/data needs, heat, airflow and service access. Verify current manufacturer documents for specific capabilities. Flag unverified claims. Distinguish examples from purchased equipment.
 - Trace each supply from the site to the correct physical entry, accessible distribution and numbered outlets. List each adapter, rated output, simultaneous port allocation, connector, route and endpoint. Map data separately. Indicate where the same lead also charges a device and which way power flows. Preserve spare outlets and space around plugs. Check if accessories still work with the laptop away.

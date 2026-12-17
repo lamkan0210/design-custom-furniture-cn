@@ -1,8 +1,7 @@
 interface:
-  display_name: Custom Furniture Studio
-  short_description: "Design furniture, check structure, find makers and compare quotes"
-  default_prompt: Use $design-custom-furniture to design a piece for this room, starting
-    with the photos and the way I use the space.
+  display_name: 中国定制家具设计工作流
+  short_description: "为中国定制家具做设计、尺寸与结构复核、工坊寻源和报价比较"
+  default_prompt: 用 $design-custom-furniture-cn 根据房间照片、实测尺寸和使用习惯设计家具，并按需检查适配、结构或整理中文询价资料。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

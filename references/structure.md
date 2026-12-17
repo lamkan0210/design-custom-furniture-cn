@@ -1,47 +1,48 @@
-# Structural review for furniture
+# 家具结构复核
 
-Use a short review early, then repeat against the actual shop drawings, selected hardware and any substitution. Match effort to consequence. Keep this stage useful even with incomplete data.
+在概念阶段做简要筛查；收到工坊深化图、具体五金或替代材料后按实际方案复核。投入深度与失效后果相称，资料不完整时仍要指出最关键未知。
 
-## Read the piece as a maker
+## 按制作逻辑读图
 
-1. **Start with the drawings.** Cross-check the plan, section, parts schedule, hardware, assembly method and any stated loads. Identify existing ribs, rails, blocking or bracing by ID, position, depth and end conditions. Distinguish the visible finish from the structural core. Record discrepancies by page. Treat a render as appearance evidence only.
-2. **Trace forces to the floor or wall.** Follow the worktop through supports, joints, substrate, legs and feet. Draw separate paths for gravity and horizontal pushes in each direction. Mark each interface as documented, assumed or unknown. A rail screwed to a panel may stiffen the panel while leaving the leg joints free to rotate. Its cut length alone does not establish a clear span. Never count a loose cover, decorative sleeve or removable apron as structural without a force path.
-3. **Write a load ledger.** Separate actual masses, design allowances, proposed tests and illustrative probes. Convert kg to N with 9.80665. Include own weight, moving parts, hardware, contents, point and distributed loads, lever arms and support reactions exactly once. For normal use, sustained load, eccentric loading, extended drawer/door, corner lean, horizontal motion, transport and reassembly, list what changes and which case governs. Keep unrelated cases separate. Check uneven floors and missing support contact. Never assume equal sharing among legs or rails without a model.
-4. **Select the simplest defensible model.** Label support positions, effective span, material grade and orientation, modulus, actual section, continuity, joints, boundary conditions and limitations. Use supplier section data with actual wall thickness and corner radii when available. Model grain and panel layup in the loading direction. Do not assign solid-oak properties to a veneered core. Account for rebates, service openings, net ligaments, split risk, support bearing, moisture movement and sustained creep. Use documented creep or panel properties only. A thin skin or screw connection needs evidence before assuming full composite action.
-5. **Keep the checks separate.** Evaluate immediate and long-term sag, bending stress, shear, bearing, buckling, local damage, sway, twist, vibration, sliding, tipping and fastener demand as applicable. Quantify supported modes. Mark each remaining mode unresolved with the single most useful input or test. An isolated beam answer cannot close the assembly review. Never invent a universal deflection ratio, joint stiffness, load factor or pass threshold.
-6. **Tie numbers to use.** Check actual residual knee height, reveals, slide clearance, lids and ventilation after dimensional tolerances, relative displacement and movement. Track absolute and differential deflection separately. A gap under an unloaded member is not automatically a permissible sag. Highlight clashes before recommending a deeper rail, new screw, stretcher or thicker panel.
+1. **核对图纸**：对照平面、剖面、构件表、五金、装配方式和标称载荷。给加强筋、横档、垫块和斜撑编号，记录位置、深度、端部连接；区分饰面和承力芯材。效果图只证明外观意图，不证明内部构造。
+2. **追踪力到地面/墙体**：从台面沿支撑、连接、基材、桌腿和脚垫追踪重力；各方向水平推力另画路径。每处标明有资料、假设或未知。横档长度不等于有效跨度；装饰套管、松动盖板或可拆围板没有明确传力路径时，不计作承力构件。
+3. **列载荷清单**：区分实测质量、设计取值、拟议测试和纯示例。kg 按 9.80665 换算为 N；自重、活动件、五金、物品、集中/均布荷载、力臂和支反力各计一次。分别考虑日常、长期、偏载、抽屉/柜门打开、靠压、水平晃动、搬运和重复拆装等工况，注明控制工况。不能无模型地假设各腿或横档平均分担载荷。
+4. **选择有依据的模型**：记录支点、有效跨度、材料等级与方向、弹性模量、真实截面、连续性、连接和边界条件。优先用供应商截面数据及真实壁厚/圆角；不能把贴皮板当实木参数。考虑开槽、孔洞、净截面、劈裂、承压、含水率变化和长期蠕变。薄饰面或螺钉连接未经证实，不假设完全组合受力。
+5. **分开检查失效模式**：视情况分别看即时/长期挠度、弯曲、剪切、承压、屈曲、局部破坏、侧晃、扭转、振动、滑移、倾覆和紧固件需求。可计算的量化；其余逐项标记未解决，并写出最有价值的下一项资料/试验。单根梁计算不能代表整件家具。
+6. **回到实际使用**：把加工误差、相对位移和变形计入膝部净空、门缝、滑轨、盖板和通风。区分绝对下挠和差动变形；未受载的缝隙不能自动视为可接受挠度。先查碰撞再建议加深横档、加螺钉或加厚板材。
 
-## Calculation tools
+## 计算器
 
-Use `python3 scripts/check_structure.py path/to/cases.json` relative to the skill folder, or supply JSON on stdin. Write a new input per project. The following numbers are synthetic probes only. Change them to reflect evidence for the actual piece. Keep the input with the private project record and rerun after changes.
+在技能目录运行 `python3 scripts/check_structure.py cases.json`，也可从标准输入传 JSON。每个项目另存输入并保留在私有项目资料中，修改后重算。以下仅是合成示例：
 
 ```json
 {"cases":[
-  {"name":"Rail under a fixture","basis":"Generic comparison. Ideal bearing at both ends. Added load only, self-weight excluded.","model":"simple","span_mm":1200,"section":{"shape":"rhs","width_mm":20,"depth_mm":30,"wall_mm":2},"E_MPa":210000,"density_kg_m3":null,"uniform_total_N":0,"points_N_mm":[[100,600]]},
-  {"name":"Open drawer at front edge","basis":"Example only. Cabinet and loaded drawer, outward force at top.","model":"edge","vertical_N_mm":[[400,200],[90,-250]],"outward_N_mm":[[40,700]]},
-  {"name":"End joint play","basis":"Prescribed angle, no relation to a specified force","model":"rotation","height_mm":700,"angle_deg":0.1}
+  {"name":"横档简支算例","basis":"示意：两端理想支承，仅附加荷载，不计自重","model":"simple","span_mm":1200,"section":{"shape":"rhs","width_mm":20,"depth_mm":30,"wall_mm":2},"E_MPa":210000,"density_kg_m3":null,"uniform_total_N":0,"points_N_mm":[[100,600]]},
+  {"name":"抽屉打开倾覆算例","basis":"仅示例：柜体及抽屉载荷，前缘外力","model":"edge","vertical_N_mm":[[400,200],[90,-250]],"outward_N_mm":[[40,700]]},
+  {"name":"端部连接转角","basis":"给定转角，不代表特定受力下的实测值","model":"rotation","height_mm":700,"angle_deg":0.1}
 ]}
 ```
 
-- **Simple** means a pin and a roller. **Cantilever** means a rigid root at x = 0. Use a straight prismatic member with constant EI, small elastic displacements and downward forces. The model omits shear deformation, torsion, joint slip, impact and material failure. Enter the span in mm, modulus in MPa, full-span uniform load as a **total in N** and point pairs [N, distance from left end in mm]. Density in kg/m³ adds the member's own weight for a horizontal beam. Use null to omit automatic weight and explain the choice. Never add axial weight as a transverse load for an upright.
-- Use `rectangle` or `rhs` with width_mm and depth_mm, or `round` or `tube` with diameter_mm. Depth is in the bending direction. Hollow sections also need wall_mm. Rectangular sections use sharp corners. Use `properties` with area_mm2, I_mm4 and Z_mm3 for manufacturer data on the correct axis. Use elastic Z at the critical face. Optional deflection_limit_mm and stress_limit_MPa require limit_source. Compare like load bases only. No limit means no verdict.
-- Read reactions, peak moment, stress and maximum displacement with their respective locations. Check equilibrium independently. For a centered point P and uniform load intensity w, verify a simple beam against PL³/(48EI) + 5wL⁴/(384EI). For an end-loaded cantilever use PL³/(3EI) + wL⁴/(8EI). Verify bending stress M/Z in N/mm² with M in N·mm. Check results for sensitivity to changes in span, weak versus strong axis, section, material and support. Exit code 0 means the calculation ran, 2 means invalid input. Always inspect the output for issues.
-- **Edge** computes static moments in N·m about one actual support line. Supply vertical [N, signed perpendicular arm in mm], positive inward and negative outside. Use outward [N, height in mm] normal to that edge. Include fore/aft and both sides of the actual contact polygon separately. Check open, closed and asymmetric cases. A positive remainder alone cannot establish stability. Assess sliding separately with verified contact data. The formula omits impacts, rocking, anchors and dynamic effects.
-- **Rotation** converts a prescribed angle to lateral offset h tan θ at a given vertical height. Use this to show sensitivity to play. To compute actual sway obtain joint rotational stiffness or measured force versus displacement in both directions. A single fixed cantilever can isolate limb flexure under an explicit force but cannot establish full-frame stiffness.
+- `simple` 是一端铰支、一端滚支；`cantilever` 是 x=0 刚固。按等截面直杆、小变形弹性、竖向向下载荷计算；不含剪切变形、扭转、连接滑移、冲击或材料破坏。跨度用 mm、弹性模量用 MPa；全跨均布载荷填 **总力 N**，集中力列表为 `[N,距左端mm]`。密度 kg/m³ 可给水平梁自动计自重；填 null 表示不计，须说明原因。竖直构件不可把轴向自重当横向载荷。
+- 截面可用 `rectangle`/`rhs`（宽、弯曲方向深度），或 `round`/`tube`（直径）；空心截面还需壁厚。矩形模型按尖角处理。供应商数据可用 `properties` 提供正确轴向的面积 mm²、惯性矩 mm⁴、截面模量 mm³。可选挠度/应力限值必须注明来源；没有限值不得给通过结论。
+- 查看支反力、峰值弯矩、应力、最大位移和位置，并独立核平衡。简支梁中央集中力可用 PL³/(48EI) 复核，均布强度 w 的项为 5wL⁴/(384EI)；悬臂端点力为 PL³/(3EI)，均布项 wL⁴/(8EI)。应力 M/Z，M 用 N·mm、Z 用 mm³。对跨度、弱/强轴、截面、材料和支点做敏感性检查。退出码 0 只表示计算运行成功，2 表示输入无效。
+- `edge` 按实际支撑边计算静力矩，单位 N·m。竖向项 `[N,有符号垂直力臂mm]`，向内为正、边界外为负；外向项 `[N,距边高度mm]`。实际接触多边形的前后与左右分别检查，比较开/闭和不对称工况。某一边的正剩余力矩不能证明整体稳定，滑移须用可靠接触数据另查；公式不含冲击、摇摆、锚固和动态效果。
+- `rotation` 仅把给定角度换算为高度 h 处的侧移 h tanθ。实际侧晃需要连接转动刚度或双向力-位移实测。单根悬臂只可在明确载荷下隔离构件弯曲，不代表整架刚度。
 
-## Select a practical change
+## 选择可行改动
 
-Compare the existing design with the least expensive effective change. Keep geometry, loading and test conditions comparable. For sag, consider orientation, shorter true span or a section with more bending stiffness. For sway, examine leg-to-rail attachment, panel action, concealed end ties, blocking or corner gussets with a defined moment path. Ask how each option transfers forces. A rectangular frame with pinned corners can still rack.
+将原方案与成本最低的有效改进放在相同几何、荷载和测试条件下比较。挠度可考虑调整截面方向、缩短真实跨度或提高弯曲刚度；侧晃需查看腿-横档连接、板件参与、隐藏端部拉结、垫块或角撑是否形成明确力矩路径。四角框架即使外形方正，铰接角仍可能侧向变形。
 
-For each connection, show location, joint shear and moment demand if known. A simple tension/compression couple requires force M divided by effective lever arm. Do not assume equal pull-out sharing or ignore prying. Check insert grade and embedment in the actual substrate, splitting, screw edge distances, plate bending, welds, tool clearance, cable protection, disassembly, squeaks and fastener loosening. Request supplier resistance data and a representative joint test. Preserve thin webs, avoid trapping wood movement and allow future service.
+连接处注明位置及可知的剪力/弯矩。拉压偶力可按弯矩除以有效力臂估算；不得假设螺钉平均分担拔出力或忽略撬力。核查预埋件等级、基材有效埋深、劈裂、边距、连接板弯曲、焊缝、工具空间、线缆防护、拆装、异响和松脱。向工坊索取材料/五金资料或代表性连接试验；避免薄弱截面，允许木材胀缩，保留维修空间。
 
-## Report and verify
+## 结论与验证
 
-- Deliver a small review table with mode, evidence, demand or displacement, criterion and source, uncertainty, preferred change and responsible verifier. Call out the most decision-relevant number first. Separate geometric facts from benchmark calculations and installed predictions. State additional mass, fabrication steps, finish effects, lost space and quote implications when comparing options.
-- Ask the workshop to select applicable test methods and loads for the use and region. Agree limits before testing. Record a level baseline, measured movement under specified force at a specified location and duration, residual set after unloading, and function of drawers and lids under load. For lateral tests, distinguish foot slip, joint rotation and top movement. Recheck after assembly cycles. Leave tipping, proof, destructive and safety-critical tests to qualified professionals with appropriate fixtures.
-- Confirm current product standards and sources before quoting them. Never infer compliance from a catalog summary or propose unsupervised overload tests. Route load-bearing seating, wall-hung or overhead items, glass, children's furniture, heavy fixtures or unstable designs to qualified review before fabrication. Mark all computational work preliminary.
-- Useful starting points include [University of Illinois beam tables](https://courses.grainger.illinois.edu/tam251/fa2017/BeamDeflectionTables.pdf), [Engineering Statics on tipping and sliding](https://engineeringstatics.org/Chapter_09-slipping-vs--tipping.html), the [USDA Wood Handbook](https://research.fs.usda.gov/fpl/wood-handbook) and [NEN office desk scope](https://www.nen.nl/en/nen-en-527-2-2016-a1-2019-en-258940).
+输出小型复核表：模式、证据、需求/位移、判据及来源、不确定性、建议改动、负责复核方。先写最影响决策的数字；区分实测几何、基准算例与安装后预测。比较方案时说明增重、工序、饰面、空间损失和报价影响。
 
-## Learn from the build
+请工坊根据用途与所在地确认适用测试方法和荷载，并在测试前约定判据。记录水平基线、指定位置/方向/力值/持续时间下的位移、卸载残余变形，以及载荷下抽屉和柜门功能。水平测试区分脚垫滑动、连接转动与台面位移；重复装配后再检查。倾覆、验证性、破坏性和安全关键试验必须由有适当夹具和能力的专业人员执行，不能建议用户自行超载测试。
 
-Turn feedback into a testable hypothesis before adopting it. Keep a project row for revision, load location, support condition, prediction and range, measured movement, residual movement, test setup, photos, discrepancy, likely cause, change and retest. Compare like with like. Use a known load divided by measured displacement to report effective assembly stiffness in N/mm only for the tested direction and configuration. Separate joint slip and floor motion before adjusting material inputs. If a repeatable error reveals a missing check, propose a general rule and a synthetic regression example. Keep real client data in project records. Never claim that a conversation trained the underlying model or that a successful prototype certifies a different build.
+引用标准前核实当前有效版本、适用产品范围和权威来源；不能从商品页或摘要推断合规。承重座椅、墙挂/顶挂、玻璃、儿童家具、重型设备或不稳定构型应在制作前交由具备相应能力的专业人员复核。所有计算仅为初步分析，不是产品认证或载荷等级声明。
+
+## 从实物反馈中学习
+
+形成可复用经验前先写成可验证假设。记录版本、荷载位置、支撑条件、预测区间、实测位移/残余位移、测试夹具、照片、差异、可能原因、改动和复测。只在相同方向和构型下用已知载荷除以位移报告有效刚度 N/mm；先分离连接滑移和地面运动，再调整材料参数。若发现稳定缺项，可提炼成通用规则并补合成回归用例。真实客户资料保留在私有项目中；单次对话或样机成功不代表模型训练或其他产品获得认证。
